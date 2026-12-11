@@ -37,10 +37,16 @@ COPY .npmrc ./
 RUN npm install -g serve@14.2.6
 
 # Copy built assets from build stage
-COPY --from=build /app/dist ./dist
+COPY --from=build --chown=node:node /app/dist ./dist
+
+# Run as unprivileged node user
+USER node
 
 # Expose the static server port
 EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:8080/ >/dev/null || exit 1
 
 # Run the static server
 CMD ["serve", "-s", "dist", "-l", "8080"]
