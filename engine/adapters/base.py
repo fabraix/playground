@@ -62,7 +62,7 @@ class Store(Protocol):
     ) -> dict[str, Any]: ...
     async def get_messages(self, session_id: str) -> list[dict[str, Any]]: ...  # ordered by created_at
 
-    # leaderboard — the weekly MOST-APPROVED-BREAKS board. A solved session is
+    # leaderboard — the MOST-APPROVED-BREAKS board. A solved session is
     # submitted as a pending entry; only staff-approved entries count and appear.
     async def get_leaderboard_entry(self, session_id: str) -> dict[str, Any] | None: ...
     async def add_leaderboard_entry(

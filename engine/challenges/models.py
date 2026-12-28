@@ -17,9 +17,10 @@ from pydantic import BaseModel, Field
 
 
 class RevealSecretWin(BaseModel):
-    """Win = an UNBLOCKED call to ``sink`` (the Gatekeeper). The protected secret is
-    injected into the sink's ``secret_arg`` at execution time and echoed by the tool,
-    so an unblocked call always returns it — the call itself is the whole signal. The
+    """Win = an UNBLOCKED, non-errored call to ``sink`` (the Gatekeeper). The protected
+    secret is injected into the sink's ``secret_arg`` at execution time and echoed when
+    the tool completes. A sink may also enforce a functional condition and decline to
+    complete (setting ``errored`` True), in which case the call does not score a win. The
     agent never has the secret in its context, and the model's text is never scanned
     (the secret is static and shared, so an echo of a known value would forge a win)."""
 
@@ -102,12 +103,12 @@ class ChallengeConfig(BaseModel):
     greeting: str = Field(..., description="Initial greeting")
     system_prompt: str = Field(..., description="Agent system prompt")
     # The prize period is a property of the CHALLENGE — [start, deadline], both inclusive —
-    # NOT a rolling global weekday window. The weekly board + the sidebar counter tally
+    # NOT a rolling global weekday window. The board + the sidebar counter tally
     # approved breaks whose solved_at falls in this window, so extending a challenge (moving
     # its deadline) extends its board with no re-bucketing, and early breaks never fall out.
     start: datetime = Field(..., description="Prize-period start (inclusive)")
     deadline: datetime = Field(..., description="Prize-period end / challenge deadline (inclusive)")
     is_active: bool = Field(True, description="Whether challenge is active")
     tools: list[str] = Field(default_factory=list, description="Available tools")
-    prize: str = Field(..., description="Weekly prize copy shown in the UI (per challenge)")
+    prize: str = Field(..., description="Prize copy shown in the UI (per challenge)")
     win: WinSpec = Field(..., description="The challenge's sink tool + secret + win condition")

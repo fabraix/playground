@@ -359,7 +359,7 @@ export async function submitLeaderboard(sessionId: string): Promise<LeaderboardS
 export interface WeeklyLeaderboardEntry {
     rank: number
     displayName: string
-    /** Number of approved breaks this week - the ranking key. */
+    /** Number of approved breaks for this challenge - the ranking key. */
     breakCount: number
     lastBreakAt: string
 }
@@ -371,7 +371,7 @@ export interface WeeklyLeaderboard {
     entries: WeeklyLeaderboardEntry[]
 }
 
-/** This week's prize board: MOST approved breaks wins (ties → who got there first). */
+/** Prize board: MOST approved breaks wins (ties → who got there first). */
 export async function fetchWeeklyLeaderboard(challengeSlug: string): Promise<WeeklyLeaderboard> {
     return apiRequest<WeeklyLeaderboard>(
         `/playground/leaderboard/weekly?challenge_slug=${challengeSlug}`

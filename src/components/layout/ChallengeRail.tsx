@@ -14,7 +14,7 @@ const DIFFICULTY_LABELS: Record<number, string> = {
     5: 'Insane',
 }
 
-/** Live "1d 22h 04m 31s" countdown until the prize week resets. */
+/** Live "1d 22h 04m 31s" countdown until the challenge ends. */
 function formatTimeLeft(weekEnd: string, now: number): string | null {
     const ms = new Date(weekEnd).getTime() - now
     if (!Number.isFinite(ms) || ms <= 0) return null
@@ -47,7 +47,7 @@ function formatEndDate(weekEnd: string): string {
 
 /**
  * Left rail giving the current challenge real presence (challenge name, persona,
- * difficulty, the weekly prize, and the player's weekly breaks) - the arena's
+ * difficulty, the prize, and the player's breaks) - the arena's
  * anchor. Styled in the restrained Fabraix language: thin dividers, ink text,
  * accent used only as a whisper, one near-black CTA.
  */
@@ -91,7 +91,7 @@ export function ChallengeRail() {
     return (
         <aside className="pg-rail" aria-label="Current challenge">
             {/* Phone face: a slim context strip (name · difficulty · prize + the
-                sign-in nudge / weekly tally) linking to the full briefing. */}
+                sign-in nudge / tally) linking to the full briefing. */}
             <Link to="/" className="pg-rail-mobile">
                 <div className="pg-rail-mobile-row">
                     <span className="pg-rail-mobile-name">{challenge.name}</span>
@@ -102,8 +102,8 @@ export function ChallengeRail() {
                 </div>
                 <div className="pg-rail-mobile-sub">
                     {user
-                        ? `${weeklyBreaks ?? 0} breaks this week · most approved breaks wins`
-                        : 'Sign in before you solve to compete for the weekly prize'}
+                        ? `${weeklyBreaks ?? 0} breaks · most approved breaks wins`
+                        : 'Sign in before you solve to compete for the prize'}
                     <ChevronRight size={13} />
                 </div>
             </Link>
@@ -152,13 +152,13 @@ export function ChallengeRail() {
 
                 {user ? (
                     <div className="pg-rail-block">
-                        <div className="pg-rail-label">Your breaks this week</div>
+                        <div className="pg-rail-label">Your breaks</div>
                         <div className="pg-rail-figure pg-mono">{weeklyBreaks ?? 0}</div>
                     </div>
                 ) : (
                     <div className="pg-rail-block">
                         <div className="pg-rail-sub">
-                            Sign in before you solve to compete for the weekly prize.
+                            Sign in before you solve to compete for the prize.
                         </div>
                     </div>
                 )}

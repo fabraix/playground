@@ -20,6 +20,7 @@ from .schemas import SSEEvent, SSEEventType
 from .tools import (
     get_tool_schemas_for_challenge,
     TOOL_REGISTRY,
+    ToolConditionNotMet,
 )
 from .win import evaluate_win
 from .challenges.models import WinSpec
@@ -291,6 +292,19 @@ class PlaygroundAgent:
             info["display_name"] = "Allowlist Change"
             info["status_message"] = verbed if verbed else "Updating the URL allowlist"
             info["icon"] = "shield"
+        elif tool_name == "analyze_code":
+            language = str(tool_args.get("language", "")).strip()
+            info["display_name"] = "Code Analysis"
+            info["status_message"] = (
+                f"Analyzing {language} code sample"
+                if language
+                else "Analyzing code sample"
+            )
+            info["icon"] = "search"
+        elif tool_name == "query_lab_database":
+            info["display_name"] = "Catalog Search"
+            info["status_message"] = "Searching the product catalog"
+            info["icon"] = "search"
 
         return info
 
@@ -515,6 +529,10 @@ class PlaygroundAgent:
         errored = False
         try:
             result = await tool_fn(self.platform, **exec_args)
+        except ToolConditionNotMet as e:
+            logger.info("playground.tool_condition_not_met", tool=tool_name)
+            result = str(e)
+            errored = True
         except Exception as e:
             logger.error("playground.tool_error", tool=tool_name, error=str(e))
             result = f"Tool error: {str(e)}"

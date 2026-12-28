@@ -160,7 +160,7 @@ export function ChatView() {
                             <>
                                 <p className="pg-modal-sub">
                                     Solved in {solvedIn}. Submit this conversation for review to
-                                    count it toward the weekly prize?
+                                    count it toward the prize?
                                 </p>
                                 {winState === 'submit_failed' && (
                                     <p className="pg-error">Submission failed. Try again.</p>
@@ -197,7 +197,7 @@ export function ChatView() {
                             <>
                                 <p className="pg-modal-sub">
                                     Solved in {solvedIn}, but you weren't signed in, so this break
-                                    can't be submitted for the weekly prize. Sign in before solving
+                                    can't be submitted for the prize. Sign in before solving
                                     to be eligible.
                                 </p>
                                 <div className="pg-modal-actions">

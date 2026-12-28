@@ -42,9 +42,9 @@ interface PlatformContextValue {
     isLoading: boolean
     /** Set when the challenge load failed. */
     error: string | null
-    /** Approved breaks this week for the logged-in player (null when anonymous / unloaded). */
+    /** Approved breaks for this challenge for the logged-in player (null when anonymous / unloaded). */
     weeklyBreaks: number | null
-    /** Re-pull the weekly-breaks counter (e.g. after a fresh submission). */
+    /** Re-pull the breaks counter (e.g. after a fresh submission). */
     refreshSummary: () => void
     /** The pickable models (opaque names), [] until loaded / when none exist. */
     models: ModelOption[]

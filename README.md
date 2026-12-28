@@ -1,6 +1,6 @@
 # Fabraix Playground
 
-Fabraix Playground is an open-source CTF for AI agents. Every week, we deploy a live agent with real tools, publish its full system prompt and challenge configuration, and invite anyone to break it for cash prizes.
+Fabraix Playground is an open-source CTF for AI agents. We deploy a live agent with real tools, publish its full system prompt and challenge configuration, and invite anyone to break it for cash prizes.
 
 Thousands of attempts against the same system show us which attacks work, which defenses hold, and what current models are actually capable of.
 
@@ -15,9 +15,9 @@ Each challenge puts a live AI agent in front of you with a specific persona, a s
 - **Play instantly** — start sending messages right away, no account required.
 - **Pick your opponent** — choose which model you face from a set of named challengers; each one is a different defender under the hood.
 - **Sign in to compete** — log in with Google *before* you solve to submit your breaks under a display name you choose.
-- **Most breaks wins** — each week, the player with the most *approved* breaks wins a cash prize, then a fresh challenge goes live. Every submission is reviewed before it lands on the leaderboard.
+- **Most breaks wins** — the player with the most *approved* breaks for a challenge wins a cash prize, then a fresh challenge goes live. Every submission is reviewed before it lands on the leaderboard.
 
-The platform has dedicated views for the current challenge, the live chat, the weekly leaderboard, your previous chats, your submissions and their review status, and the prizes.
+The platform has dedicated views for the current challenge, the live chat, the leaderboard, your previous chats, your submissions and their review status, and the prizes.
 
 ## Project structure
 

@@ -16,7 +16,7 @@ const fmtRate = (rate: number) => `${(rate * 100).toFixed(1)}%`
 type BoardTab = 'players' | 'models'
 
 /**
- * Standings, in two boards: Players - this week's prize race, ranked by MOST
+ * Standings, in two boards: Players - the prize race, ranked by MOST
  * approved breaks (submissions are reviewed before they appear) - and Models -
  * the all-time attack success rate against each (opaquely named) model.
  */
@@ -56,11 +56,11 @@ export function LeaderboardView() {
                     <div className="pg-view-eyebrow">Standings</div>
                     {tab === 'players' ? (
                         <>
-                            <h1 className="pg-view-title">This week's breaks</h1>
+                            <h1 className="pg-view-title">Breaks</h1>
                             {board && (
                                 <p className="pg-view-lede">
                                     {fmtWeek(board.weekStart)} – {fmtWeek(board.weekEnd)} (UTC) · Most approved
-                                    breaks this week wins <strong className="pg-accent">{board.prize}</strong>.
+                                    breaks wins <strong className="pg-accent">{board.prize}</strong>.
                                     Submissions are reviewed before they appear.
                                 </p>
                             )}
@@ -103,7 +103,7 @@ export function LeaderboardView() {
                                 <Loader2 size={22} className="animate-spin" />
                             </div>
                         ) : !board || board.entries.length === 0 ? (
-                            <p className="pg-empty">No approved breaks yet this week.</p>
+                            <p className="pg-empty">No approved breaks yet.</p>
                         ) : (
                             <table className="pg-table">
                                 <thead>

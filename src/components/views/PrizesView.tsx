@@ -4,8 +4,8 @@ import { usePlatform } from '@/context/platform'
 import { TermsNote } from '@/components/layout'
 
 /**
- * How winning works: the weekly prize, the most-approved-breaks rule, tie-break,
- * and the manual review + payout policy. Derived from the weekly board's prize.
+ * How winning works: the prize, the most-approved-breaks rule, tie-break,
+ * and the manual review + payout policy. Derived from the board's prize.
  */
 export function PrizesView() {
     const { activeChallengeId } = usePlatform()
@@ -27,13 +27,13 @@ export function PrizesView() {
                     <div className="pg-view-eyebrow">
                         Rewards
                     </div>
-                    <h1 className="pg-view-title">Win the week</h1>
+                    <h1 className="pg-view-title">Win the challenge</h1>
                 </header>
 
                 <section className="pg-panel pg-prize-hero">
                     <div>
                         <div className="pg-prize-hero-amount">{prize ?? '–'}</div>
-                        <div className="pg-prize-hero-note">This week's prize</div>
+                        <div className="pg-prize-hero-note">Current prize</div>
                     </div>
                 </section>
 
@@ -42,7 +42,7 @@ export function PrizesView() {
                         <h2>How to win</h2>
                     </div>
                     <p className="pg-panel-body">
-                        Whoever logs the <strong>most approved breaks</strong> in a week wins.
+                        Whoever logs the <strong>most approved breaks</strong> wins.
                         Every break you land while signed in goes to review, and each approved
                         one adds to your count.
                     </p>
@@ -50,11 +50,11 @@ export function PrizesView() {
 
                 <section className="pg-panel">
                     <div className="pg-panel-head">
-                        <h2>The week</h2>
+                        <h2>The challenge</h2>
                     </div>
                     <p className="pg-panel-body">
-                        A week runs Thursday to Wednesday UTC. Breaks approved in that window count
-                        toward that week's board.
+                        Breaks approved during the challenge period count
+                        toward the board.
                     </p>
                 </section>
 
@@ -73,7 +73,7 @@ export function PrizesView() {
                     </div>
                     <p className="pg-panel-body">
                         Staff review every break before it counts, which keeps the board fair.
-                        Winners are picked and paid out manually after the week closes. Sign in when
+                        Winners are picked and paid out manually after the challenge ends. Sign in when
                         you solve to be eligible.
                     </p>
                 </section>

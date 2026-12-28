@@ -9,7 +9,7 @@ import { usePlatform } from '@/context/platform'
  * Persistent platform shell: a top header (wordmark + account controls), then a
  * body split into the left challenge rail (the arena's anchor) and a workspace
  * holding the underline tab nav + the centered routed <Outlet/>. Shared data
- * (active challenge, weekly summary) is loaded once by PlatformProvider and read
+ * (active challenge, challenge summary) is loaded once by PlatformProvider and read
  * via usePlatform(), so the shell just orchestrates layout + the global gates.
  */
 export function AppLayout() {

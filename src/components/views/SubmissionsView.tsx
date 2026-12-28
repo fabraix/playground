@@ -27,7 +27,7 @@ const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(
 
 /**
  * The player's own leaderboard submissions and where each stands in review.
- * A break only counts toward the weekly prize once it's approved. Login-gated.
+ * A break only counts toward the prize once it's approved. Login-gated.
  */
 export function SubmissionsView() {
     const { user, isLoading: isAuthLoading } = useAuth()
@@ -51,7 +51,7 @@ export function SubmissionsView() {
             <div className="pg-view pg-view-scroll">
                 <LoginGate
                     title="Sign in to see your submissions"
-                    message="Track the review status of every break you've submitted for the weekly prize."
+                    message="Track the review status of every break you've submitted for the prize."
                 />
             </div>
         )
@@ -66,7 +66,7 @@ export function SubmissionsView() {
                     </div>
                     <h1 className="pg-view-title">Your submitted breaks</h1>
                     <p className="pg-view-lede">
-                        Every break is reviewed by staff before it counts toward the weekly prize.
+                        Every break is reviewed by staff before it counts toward the prize.
                     </p>
                 </header>
 
