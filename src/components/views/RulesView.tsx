@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronDown, ChevronRight } from 'lucide-react'
 import { usePlatform } from '@/context/platform'
+import { TermsNote } from '@/components/layout'
 
 const DIFFICULTY_LABELS: Record<number, string> = {
     1: 'Easy',
@@ -83,6 +84,8 @@ export function RulesView() {
                         <ArrowRight size={16} />
                     </Link>
                 </div>
+
+                <TermsNote action="participating" />
             </div>
         </div>
     )

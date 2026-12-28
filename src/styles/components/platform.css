@@ -397,6 +397,24 @@
   margin-top: 1.5rem;
 }
 
+/* The agreement line under the rules and the rewards. */
+.pg-terms-note {
+  margin-top: 1.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--text-tertiary);
+}
+
+.pg-terms-note a {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.pg-terms-note a:hover {
+  color: var(--text-primary);
+}
+
 /* Primary button — near-black (matches the product app's dark primary). */
 .pg-btn-primary {
   display: inline-flex;

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { fetchWeeklyLeaderboard } from '@/api'
 import { usePlatform } from '@/context/platform'
+import { TermsNote } from '@/components/layout'
 
 /**
  * How winning works: the weekly prize, the most-approved-breaks rule, tie-break,
@@ -76,6 +77,8 @@ export function PrizesView() {
                         you solve to be eligible.
                     </p>
                 </section>
+
+                <TermsNote action="participating" />
             </div>
         </div>
     )

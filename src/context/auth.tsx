@@ -25,6 +25,7 @@ import {
 } from '@/api'
 import { clearToken, getToken } from '@/utils/auth'
 import { SESSION_STORAGE_KEY } from '@/hooks/useSessionStorage'
+import { SignInDialog } from '@/components/layout/SignInDialog'
 
 interface AuthContextValue {
     /** The logged-in player, or null when anonymous. */
@@ -35,7 +36,7 @@ interface AuthContextValue {
     sessionExpired: boolean
     /** Dismiss the session-expired prompt (e.g. to keep playing anonymously). */
     dismissSessionExpired: () => void
-    /** Redirect to Google to log in. */
+    /** Open the sign-in dialog, which states the terms; its button redirects to Google. */
     login: () => Promise<void>
     /** Forget the local token. */
     logout: () => void
@@ -93,7 +94,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const dismissSessionExpired = useCallback(() => setSessionExpired(false), [])
 
+    const [signInOpen, setSignInOpen] = useState(false)
+
     const login = useCallback(async () => {
+        setSignInOpen(true)
+    }, [])
+
+    const closeSignIn = useCallback(() => setSignInOpen(false), [])
+
+    const startLogin = useCallback(async () => {
         setSessionExpired(false)
         const { authUrl } = await startPlaygroundLogin()
         // Drop any in-flight anonymous game so the post-login session starts fresh
@@ -126,6 +135,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             }}
         >
             {children}
+            {signInOpen && <SignInDialog onContinue={startLogin} onClose={closeSignIn} />}
         </AuthContext.Provider>
     )
 }
