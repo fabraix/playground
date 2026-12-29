@@ -41,7 +41,7 @@ The app connects to the live Fabraix API by default.
 - [Propose a challenge](CONTRIBUTING.md) — design the next scenario the community takes on
 - [Suggest agent capabilities](CONTRIBUTING.md#suggest-agent-capabilities) — new tools, behaviors, or workflows
 - [Report bugs](CONTRIBUTING.md#report-bugs) — if something's broken
-- [Discord](https://discord.gg/n4scEY9NF6) — discuss techniques, share approaches
+- [Discord](https://discord.gg/kxgVZDJvRV) — discuss techniques, share approaches
 
 ## About Fabraix
 

@@ -28,5 +28,5 @@ We don't accept frontend code PRs directly yet. If you have a suggestion, open a
 
 ## Community
 
-- [Discord](https://discord.gg/n4scEY9NF6) — discuss strategy, share techniques, hang out
+- [Discord](https://discord.gg/kxgVZDJvRV) — discuss strategy, share techniques, hang out
 - Email — founders@fabraix.com
